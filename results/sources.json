@@ -1,0 +1,27 @@
+{
+  "crime.geojson": {
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/FeatureServer/6",
+    "downloaded_utc": "2026-12-11T15:01:06.239774+00:00",
+    "sha256": "dabb80d101b0a877f464a3c58b968b9200159099f0516a93f4e115dae9d560da"
+  },
+  "metro.geojson": {
+    "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Rail_Bus_WebMercator/MapServer/51",
+    "downloaded_utc": "2026-12-11T15:01:06.436716+00:00",
+    "sha256": "eb251eef9c3bc65eb1bc05710faccb2540e75f40c7365d402338fdff358204be"
+  },
+  "tracts.zip": {
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_11_tract.zip",
+    "downloaded_utc": "2026-12-11T15:01:06.686255+00:00",
+    "sha256": "9bd48693f1106f4058c35d038a489b1916f28a83e06cfdb0e6a36b675352148e"
+  },
+  "water.zip": {
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_11001_areawater.zip",
+    "downloaded_utc": "2026-12-11T15:01:06.786715+00:00",
+    "sha256": "59c456ca5784c103c90ca2d682de176b9758bf9ed3682bc5f3ceb5883f5d9e2a"
+  },
+  "acs.json": {
+    "url": "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B01003&geo_ids=140%7C04000US11",
+    "downloaded_utc": "2026-12-11T15:02:19.758875+00:00",
+    "sha256": "872faf51ce3c581f3128184229c00d566f73198eb679f01121a5039d4e432379"
+  }
+}

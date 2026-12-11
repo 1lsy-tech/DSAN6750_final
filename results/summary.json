@@ -1,0 +1,125 @@
+{
+  "source_rows": 29304,
+  "missing_date": 0,
+  "other_year": 0,
+  "year_rows": 29304,
+  "invalid_geometry": 0,
+  "outside_tracts": 114,
+  "boundary_ties": 0,
+  "mapped_rows": 29190,
+  "unique_case_numbers": 29183,
+  "outside_land_for_metro_comparison": 2,
+  "tracts": 206,
+  "metro_stations": 98,
+  "undefined_rates": 0,
+  "violent": 3449,
+  "property": 25741,
+  "other": 0,
+  "kde": [
+    [
+      250,
+      "11001002802",
+      1998.7797107273877
+    ],
+    [
+      500,
+      "11001004402",
+      1011.9753387809103
+    ],
+    [
+      1000,
+      "11001004402",
+      687.8287955228371
+    ]
+  ],
+  "correlations": [
+    [
+      "Residents per km\u00b2 of land",
+      206,
+      0.02810077319852979
+    ],
+    [
+      "Distance to nearest station (m)",
+      206,
+      -0.2817126364594165
+    ]
+  ],
+  "top_counts": [
+    {
+      "GEOID": "11001008803",
+      "records": 713,
+      "population": 5082.0,
+      "records_per_1000": 140.2990948445494
+    },
+    {
+      "GEOID": "11001002802",
+      "records": 657,
+      "population": 4507.0,
+      "records_per_1000": 145.77324162414024
+    },
+    {
+      "GEOID": "11001010700",
+      "records": 644,
+      "population": 1662.0,
+      "records_per_1000": 387.48495788206975
+    },
+    {
+      "GEOID": "11001005802",
+      "records": 629,
+      "population": 1843.0,
+      "records_per_1000": 341.2913727618014
+    },
+    {
+      "GEOID": "11001011100",
+      "records": 536,
+      "population": 5028.0,
+      "records_per_1000": 106.6030230708035
+    }
+  ],
+  "top_rates": [
+    {
+      "GEOID": "11001980000",
+      "records": 86,
+      "population": 17.0,
+      "records_per_1000": 5058.823529411765
+    },
+    {
+      "GEOID": "11001010700",
+      "records": 644,
+      "population": 1662.0,
+      "records_per_1000": 387.48495788206975
+    },
+    {
+      "GEOID": "11001005802",
+      "records": 629,
+      "population": 1843.0,
+      "records_per_1000": 341.2913727618014
+    },
+    {
+      "GEOID": "11001002802",
+      "records": 657,
+      "population": 4507.0,
+      "records_per_1000": 145.77324162414024
+    },
+    {
+      "GEOID": "11001008803",
+      "records": 713,
+      "population": 5082.0,
+      "records_per_1000": 140.2990948445494
+    }
+  ],
+  "metro": [
+    {
+      "zone": "Within 800 m",
+      "records": 16710,
+      "land_km2": 54.963728025543446,
+      "records_per_km2": 304.01867923213496
+    },
+    {
+      "zone": "Beyond 800 m",
+      "records": 12478,
+      "land_km2": 103.3366855923121,
+      "records_per_km2": 120.75092140296323
+    }
+  ]
+}

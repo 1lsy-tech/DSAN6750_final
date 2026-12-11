@@ -1,0 +1,23 @@
+project:
+  type: manuscript
+  output-dir: _site
+  resources:
+    - analysis.py
+    - write_results.py
+    - results/*.csv
+    - results/*.json
+    - results/tracts.gpkg
+
+manuscript:
+  article: index.qmd
+  code-links:
+    - text: Spatial analysis source
+      href: analysis.py
+    - text: Results generation source
+      href: write_results.py
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    fig-align: center

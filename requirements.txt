@@ -1,0 +1,4 @@
+geopandas>=1.0,<2
+matplotlib>=3.9,<4
+scipy>=1.14,<2
+requests>=2.32,<3

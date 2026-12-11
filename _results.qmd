@@ -1,0 +1,73 @@
+## Results
+
+### Record coverage
+
+The source supplied 29,304 records. Of these, 0 lacked a usable report date and 0 had a Washington local report date outside 2024. Among the 29,304 records dated to 2024, 0 lacked valid point geometry and 114 additional points did not intersect a D.C. tract. The analysis retained **29,190 records** across 206 tract polygons, with 29,183 distinct nonmissing case numbers and 0 boundary ties. Of the mapped records, 3,449 were classified as violent, 25,741 as property, and 0 as other or unknown.
+
+### Geographic concentration
+
+The highest grid-cell estimate on the 500-meter kernel map fell in tract **11001004402**, at approximately 1,012 reported records per square kilometer. The table shows how the peak location and magnitude changed across bandwidths.
+
+![Mapped crime records in Washington, D.C., in 2024. Points are plotted at source block-level locations.](results/incidents.png){#fig-incidents}
+
+![Estimated density of reported records, using a Gaussian kernel with 500-meter standard deviation.](results/kde-500.png){#fig-kde}
+
+| Bandwidth (m) | Peak tract GEOID | Peak records per km² |
+| --- | --- | --- |
+| 250 | 11001002802 | 1,999 |
+| 500 | 11001004402 | 1,012 |
+| 1000 | 11001004402 | 688 |
+
+: Peak density by bandwidth. {#tbl-bandwidth}
+
+[250-meter sensitivity map](results/kde-250.png) · [1,000-meter sensitivity map](results/kde-1000.png)
+
+### Differences across census tracts
+
+Tract **11001008803** had the most mapped records (713). The maximum defined per-resident ratio was **5,058.8 per 1,000 residents** in tract **11001980000**. The ratio was undefined in 0 tracts. The highest-ratio tract had 17 estimated residents and 86 records, illustrating the influence of a small denominator.
+
+![Reported crime record counts by census tract.](results/records.png){#fig-counts}
+
+![Reported crime records per 1,000 estimated residents. Gray indicates an undefined ratio.](results/records_per_1000.png){#fig-rates}
+
+| Tract GEOID | Records | Estimated residents | Records per 1,000 residents |
+| --- | --- | --- | --- |
+| 11001008803 | 713 | 5,082 | 140.3 |
+| 11001002802 | 657 | 4,507 | 145.8 |
+| 11001010700 | 644 | 1,662 | 387.5 |
+| 11001005802 | 629 | 1,843 | 341.3 |
+| 11001011100 | 536 | 5,028 | 106.6 |
+
+: Five tracts with the most records. {#tbl-counts}
+
+| Tract GEOID | Records | Estimated residents | Records per 1,000 residents |
+| --- | --- | --- | --- |
+| 11001980000 | 86 | 17 | 5,058.8 |
+| 11001010700 | 644 | 1,662 | 387.5 |
+| 11001005802 | 629 | 1,843 | 341.3 |
+| 11001002802 | 657 | 4,507 | 145.8 |
+| 11001008803 | 713 | 5,082 | 140.3 |
+
+: Five tracts with the highest defined per-resident ratios. {#tbl-rates}
+
+### Residential density and Metrorail proximity
+
+| Tract characteristic | Tracts | Spearman rho |
+| --- | --- | --- |
+| Residents per km² of land | 206 | 0.028 |
+| Distance to nearest station (m) | 206 | -0.282 |
+
+: Rank correlations with reported records per 1,000 residents. {#tbl-correlations}
+
+![Tract-level associations with residential density and station distance. The vertical axis uses a symmetric log scale to display zeros and high ratios.](results/relationships.png){#fig-relationships}
+
+Using 98 regional station points, the 800-meter comparison identified 304.0 mapped records per square kilometer within the buffers and 120.8 beyond them. The land-based comparison excluded 2 mapped points outside the derived land geometry.
+
+| Metro zone | Reported records | Land km² | Records per km² |
+| --- | --- | --- | --- |
+| Within 800 m | 16,710 | 54.96 | 304.0 |
+| Beyond 800 m | 12,478 | 103.34 | 120.8 |
+
+: Reported records by distance to the nearest Metrorail station. {#tbl-metro}
+
+![District land within 800 meters of station points. The map displays stations whose buffers may reach the District.](results/metro.png){#fig-metro}

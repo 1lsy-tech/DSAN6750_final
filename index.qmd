@@ -1,0 +1,47 @@
+---
+title: "Spatial Analysis of Reported Crime in Washington, D.C."
+subtitle: "A census tract and Metrorail proximity analysis for 2024"
+author: "Shuyang Li"
+lang: en
+abstract: |
+  This study examines the spatial distribution of police-reported crime records in Washington, D.C., during 2024. Block-level locations are mapped and smoothed with a Gaussian kernel, and spatial joins summarize records across census tracts. Tract counts are standardized using American Community Survey population estimates. Descriptive correlations and a comparison of land-area densities inside and outside 800-meter Metrorail buffers characterize the associations with residential density and station proximity. The analysis distinguishes the concentration of reported records from per-resident ratios and considers the limitations of resident denominators, block-level geocoding, and straight-line distance.
+---
+
+## Introduction
+
+This study asks where police-reported records are concentrated, how their distribution varies across census tracts, and how tract-level patterns relate to residential density and Metrorail station proximity. Census tracts provide a common geography for joining crime records, boundaries, and population estimates.
+
+## Data
+
+| Source | Use |
+|---|---|
+| [D.C. Open Data, Crime Incidents in 2024](https://opendata.dc.gov/datasets/DCGISopendata::crime-incidents-in-2024/about) | Offense labels, report timestamps, block-level geocoded locations, and case numbers from the Metropolitan Police Department. |
+| [U.S. Census Bureau, 2024 TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html) | D.C. tract polygons, tract land areas, and area-water polygons. |
+| [U.S. Census Bureau, ACS table B01003](https://data.census.gov/table/ACSDT5Y2024.B01003) via [Census Reporter](https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B01003&geo_ids=140%7C04000US11) | 2020–2024 five-year population estimates matched by tract GEOID. |
+| [D.C. Open Data, Metro Stations Regional](https://opendata.dc.gov/datasets/DCGISopendata::metro-stations-regional/about) | Regional Metrorail station points, including stations across the District boundary. This is the available layer as downloaded. |
+
+Download timestamps, source URLs, and SHA-256 hashes are recorded in [source provenance](results/sources.json).
+
+## Methods
+
+**Study records and assignment.** Report timestamps are converted to Washington local time before selecting calendar year 2024. Mapped records must have a valid point that intersects a D.C. census tract. Points that intersect multiple tracts on a boundary are assigned to the tract with the lowest GEOID. Each source feature is counted once, so multiple offense records may share a case number. Homicide, sex abuse, assault with a dangerous weapon, and robbery are grouped as violent offenses. Arson, burglary, motor vehicle theft, theft from auto, and other theft are grouped as property offenses. Remaining labels are retained in a separate group.
+
+**Point distribution and kernel density.** Distances and areas are calculated in NAD83 / Maryland (EPSG:26985). A Gaussian kernel is approximated by binning mapped records into 75-meter grid cells and smoothing the counts with a 500-meter standard deviation. Smoothed counts are divided by cell area and the surface is displayed within the tract union. Sensitivity maps repeat the procedure at 250 and 1,000 meters. The surface is descriptive and uses no edge correction.
+
+**Tract comparisons.** Spatial joins produce counts for all tracts, including those with zero records. The per-resident ratio divides records by estimated residential population and multiplies by 1,000. Ratios are undefined where population is zero or unavailable. Residential density divides the same population by the tract's TIGER/Line land area.
+
+**Metrorail and residential density.** Spearman rank correlations describe the association of the tract-level per-resident ratio with residential density and with straight-line distance from each tract's interior representative point to the nearest station. Each comparison uses tracts with both quantities available. For a separate area-based comparison, regional station buffers are dissolved and intersected with D.C. land, using TIGER/Line water polygons to exclude water. Mapped records intersecting the land geometry are assigned to distance zones by their nearest station distance. Counts in each zone are divided by land area in square kilometers.
+
+{{< include _results.qmd >}}
+
+## Discussion
+
+The point and kernel maps show where the largest volume of records is concentrated. The tract ratio map answers a different question because it divides by the residential population. Commercial and employment centers may have many visitors relative to the number of people who live there. Small denominators can also produce high ratios from modest counts. Inspect the counts and population side by side before interpreting a tract's rank.
+
+The station comparisons describe co-location. Land use, employment, retail activity, visitor volumes, and reporting practices could contribute to the observed patterns. Nearby tracts can share similar conditions, so the rank correlations are presented descriptively without independence-based significance tests. The area comparison accounts for the size of each zone but does not measure how many people were exposed in each zone.
+
+Reported records capture the incidents known to and included in the source layer. Block-level geocoding can shift locations across tract or buffer boundaries. KDE peaks depend on the bandwidth and may be influenced by repeated records at the same geocoded block. ACS values are multi-year estimates with sampling uncertainty. The station layer is a download-time snapshot, and straight-line distance omits walking routes, station entrances, and service levels.
+
+## Reproducibility
+
+The [analysis script](analysis.py) downloads the public layers and builds the maps and tables. The [results script](write_results.py) converts the analysis summary to manuscript text. Download the [tract table](results/tracts.csv), [offense table](results/offenses.csv), [Metro comparison](results/metro.csv), or [QGIS-ready tract GeoPackage](results/tracts.gpkg).

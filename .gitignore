@@ -1,0 +1,9 @@
+.venv/
+data/
+_site/
+.quarto/
+__pycache__/
+
+/.quarto/
+
+**/*.quarto_ipynb
